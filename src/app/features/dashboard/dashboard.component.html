@@ -1,36 +1,44 @@
 <div class="dashboard">
-   <header class="dashboard-header">
-       <h1>Dashboard</h1>
-      
-       @if (currentUser(); as user) {
-           <div class="user-info">
-               <span>Welcome, {{ user.name }}!</span>
-               <button (click)="logout()" class="btn btn-secondary">
-                   Logout
-               </button>
-           </div>
-       }
-   </header>
+  <header class="dashboard-header">
+    <h1>Dashboard</h1>
+  </header>
 
+  <main class="dashboard-content">
+    <div class="welcome-card">
+      <h2>Welcome to Your Dashboard</h2>
 
-   <main class="dashboard-content">
-       <div class="welcome-card">
-           <h2>Welcome to Your Dashboard</h2>
-           @if (currentUser(); as user) {
-               <p>You are logged in as <strong>{{ user.email }}</strong></p>
-               <p>Account created: {{ user.createdAt | date:'medium' }}</p>
-           }
-       </div>
+      @if (currentUser(); as user) {
+        <p>You are logged in as <strong>{{ user.email }}</strong></p>
+        @if (user.role) {
+          <p>Role: <strong>{{ user.role }}</strong></p>
+        }
+        @if (user.age !== null && user.age !== undefined) {
+          <p>Age: {{ user.age }}</p>
+        }
+        <p>Account created: {{ user.createdAt | date:'medium' }}</p>
+      }
 
+      <div class="actions">
+        <a routerLink="/tasks" class="btn btn-primary">Open Tasks</a>
+        <button type="button" (click)="verifySession()" class="btn btn-secondary">
+          Verify Session (/api/auth/me)
+        </button>
+        <a routerLink="/users" class="btn btn-secondary">Manage Users</a>
+      </div>
 
-       <div class="info-card">
-           <h3>Your Authentication Status</h3>
-           <ul>
-               <li>✓ JWT Token stored securely</li>
-               <li>✓ Email verified</li>
-               <li>✓ Protected routes working</li>
-               <li>✓ Automatic token attachment</li>
-           </ul>
-       </div>
-   </main>
+      @if (sessionMessage()) {
+        <p class="session-banner">{{ sessionMessage() }}</p>
+      }
+    </div>
+
+    <div class="info-card">
+      <h3>Your Authentication Status</h3>
+      <ul>
+        <li>✓ JWT Token stored in reactive Signal memory</li>
+        <li>✓ Email verified</li>
+        <li>✓ Protected routes enforced by Auth &amp; Admin Guards</li>
+        <li>✓ Automatic Bearer token attachment via Interceptor</li>
+      </ul>
+    </div>
+  </main>
 </div>

@@ -1,4 +1,28 @@
+@if (isLoggedIn()) {
+  <header class="top-nav">
+    <div class="nav-left">
+      <span class="brand">Auth Portal</span>
+      <nav class="nav-links">
+        <a routerLink="/dashboard" routerLinkActive="active">Overview</a>
+        <a routerLink="/tasks" routerLinkActive="active">Tasks</a>
+        <a routerLink="/users" routerLinkActive="active">User Management</a>
+      </nav>
+    </div>
 
+    <div class="nav-right">
+      @if (currentUser(); as user) {
+        <span class="user-meta">
+          {{ user.name }}
+          @if (user.role) {
+            · <strong>{{ user.role }}</strong>
+          }
+        </span>
+      }
+      <button type="button" class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </header>
+}
 
-
-<router-outlet />
+<main>
+  <router-outlet />
+</main>
